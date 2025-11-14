@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!-- Uygulamanın navigasyon yapısını yöneten Shell dosyası -->
+<Shell
+    x:Class="BSM352_Odev2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:BSM352_Odev2"
+    Shell.FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="White"
+    Shell.BackgroundColor="#2196F3"
+    Shell.TitleColor="White"
+    Shell.ForegroundColor="White">
+
+    <!-- Menünün her bir satırının görünümü -->
+  
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid ColumnDefinitions="50, *" Padding="15,10">
+
+                <!-- Menüdeki ikon kısmı -->
+                <Image 
+                    Grid.Column="0"
+                    Source="{Binding Icon}"
+                    HeightRequest="24"
+                    WidthRequest="24" />
+
+                <!-- Menüde görünen yazı kısmı -->
+                <Label
+                    Grid.Column="1"
+                    Text="{Binding Title}"
+                    TextColor="Black"
+                    FontSize="16"
+                    FontAttributes="Bold" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <!-- Ana Sayfa menü öğesi -->
+    <FlyoutItem Title="Ana Sayfa" Icon="home.png">
+        <ShellContent ContentTemplate="{DataTemplate local:AnaSayfa}" />
+    </FlyoutItem>
+
+    <!-- Kredi Hesaplama sayfası -->
+    <FlyoutItem Title="Kredi Hesaplama" Icon="calculator.png">
+        <ShellContent ContentTemplate="{DataTemplate local:KrediHesaplamaSayfasi}" />
+    </FlyoutItem>
+
+    <!-- Vücut Kitle İndeksi sayfası -->
+    <FlyoutItem Title="Vücut Kitle İndeksi" Icon="heart.png">
+        <ShellContent ContentTemplate="{DataTemplate local:VkiHesaplamaSayfasi}" />
+    </FlyoutItem>
+
+    <!-- Renk Seçici sayfası -->
+    <FlyoutItem Title="Renk Seçici" Icon="palette.png">
+        <ShellContent ContentTemplate="{DataTemplate local:RenkSeciciSayfasi}" />
+    </FlyoutItem>
+
+</Shell>

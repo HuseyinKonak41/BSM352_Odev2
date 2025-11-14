@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev2.VkiHesaplamaSayfasi"
+             Title="VKİ Hesapla"
+             BackgroundColor="WhiteSmoke">
+
+    <!-- Sayfanın ana yerleşimi -->
+    <VerticalStackLayout Padding="20" Spacing="20" VerticalOptions="Center">
+
+        <!-- Başlık -->
+        <Label Text="Vücut Kitle İndeksi" 
+               FontSize="25" 
+               HorizontalOptions="Center" 
+               FontAttributes="Bold" 
+               TextColor="DarkSlateGray"/>
+
+        <!-- Kilo ve boy seçim alanı -->
+        <Border BackgroundColor="White" 
+                StrokeShape="RoundRectangle 15" 
+                Padding="20"
+                StrokeThickness="0">
+
+            <!-- Border gölge efekti -->
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,0" Radius="5" Opacity="0.1"/>
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="15">
+
+                <!-- Kilo başlık ve gösterge -->
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Kilonuz (kg)" TextColor="Gray"/>
+                    <Label Grid.Column="1" x:Name="lblKilo" Text="70 kg" FontAttributes="Bold" TextColor="Chocolate"/>
+                </Grid>
+
+                <!-- Kilo slider -->
+                <Slider x:Name="sliderKilo" 
+                        Minimum="30" 
+                        Maximum="150" 
+                        Value="70" 
+                        ValueChanged="OnDegerlerDegisti"
+                        ThumbColor="Chocolate"
+                        MinimumTrackColor="Chocolate"/>
+
+                <!-- Boy başlık ve gösterge -->
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Boyunuz (cm)" TextColor="Gray"/>
+                    <Label Grid.Column="1" x:Name="lblBoy" Text="170 cm" FontAttributes="Bold" TextColor="Chocolate"/>
+                </Grid>
+
+                <!-- Boy slider -->
+                <Slider x:Name="sliderBoy" 
+                        Minimum="100" 
+                        Maximum="220" 
+                        Value="170" 
+                        ValueChanged="OnDegerlerDegisti"
+                        ThumbColor="Chocolate"
+                        MinimumTrackColor="Chocolate"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Sonuç kutusu -->
+        <Border x:Name="borderSonuc" 
+                BackgroundColor="SeaGreen" 
+                StrokeShape="RoundRectangle 15" 
+                Padding="20"
+                StrokeThickness="0">
+
+            <VerticalStackLayout HorizontalOptions="Center">
+
+                <!-- VKI başlık yazısı -->
+                <Label Text="VKİ Değeriniz" TextColor="White" HorizontalOptions="Center"/>
+
+                <!-- Hesaplanan değer -->
+                <Label x:Name="lblSonuc" 
+                       Text="24.22" 
+                       FontSize="36" 
+                       TextColor="White" 
+                       FontAttributes="Bold" 
+                       HorizontalOptions="Center"/>
+
+                <!-- Durum (Zayıf, Normal, Obez vs.) -->
+                <Label x:Name="lblDurum" 
+                       Text="Normal" 
+                       FontSize="20" 
+                       TextColor="White" 
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+</ContentPage>

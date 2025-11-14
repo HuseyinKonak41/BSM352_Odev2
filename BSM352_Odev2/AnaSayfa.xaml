@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev2.AnaSayfa"
+             BackgroundColor="WhiteSmoke"
+             Title="Ana Sayfa">
+<!--Aşağıdaki kod bloğu profil resmimi yuvarlak bir kenarlığa sığdırmaya yarar.-->
+    <VerticalStackLayout Spacing="25" VerticalOptions="Center" Padding="30">
+        
+        <Border Stroke="DarkSlateGray"
+                StrokeThickness="2"
+                StrokeShape="RoundRectangle 100"
+                HeightRequest="200"
+                WidthRequest="200"
+                HorizontalOptions="Center">
+
+            <Image Source="huseyinkonak.jpg" 
+                   Aspect="AspectFill"
+                   HeightRequest="200"
+                   WidthRequest="200"/>
+        </Border>
+<!--Aşağıdaki kod bloğu ad soyad ders adı gibi bilgiler bir kenarlığa düzenli bir şekilde yerleştirilir.-->
+        <Border StrokeShape="RoundRectangle 15" 
+                BackgroundColor="White" 
+                Padding="20"
+                StrokeThickness="0">
+            
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="3,3" Radius="10" Opacity="0.1"/>
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Hüseyin Konak" 
+                       FontSize="25" 
+                       TextColor="DarkSlateGray"
+                       FontAttributes="Bold" 
+                       HorizontalOptions="Center"/>
+
+                <Label Text="BSM352 - Görsel Programlama" 
+                       FontSize="17" 
+                       TextColor="SteelBlue"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Ödev-2 Projesi" 
+                       FontSize="15" 
+                       TextColor="Gray"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+    </ContentPage>

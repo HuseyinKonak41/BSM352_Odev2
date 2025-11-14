@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Kredi Hesaplama Sayfası -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev2.KrediHesaplamaSayfasi"
+             Title="Kredi Hesaplama"
+             BackgroundColor="WhiteSmoke">
+
+    <!-- Sayfa kaydırılabilir alan -->
+    <ScrollView>
+    
+        <!-- Ana dikey yerleşim alanı -->
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Üstteki hesaplama alanı kutusu -->
+            <Border Stroke="LightGray"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    BackgroundColor="White"
+                    Padding="15">
+
+                <!-- Gölgelendirme efekti -->
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,0" Radius="5" Opacity="0.1"/>
+                </Border.Shadow>
+
+                <!-- İçerik yerleşimi -->
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- Kredi türü başlığı -->
+                    <Label Text="Kredi Türü Seçiniz:" TextColor="Black" FontAttributes="Bold"/>
+
+                    <!-- Kredi türü seçim kutusu -->
+                    <Border Stroke="Gray"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 5"
+                            BackgroundColor="GhostWhite"
+                            Padding="0">
+
+                        <!-- Picker (açılır liste) -->
+                        <Picker x:Name="pickerKrediTuru" Title="Tür Seçiniz" TextColor="Black" TitleColor="Gray">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>İhtiyaç Kredisi</x:String>
+                                    <x:String>Konut Kredisi</x:String>
+                                    <x:String>Taşıt Kredisi</x:String>
+                                    <x:String>Ticari Kredi</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Border>
+
+                    <!-- Kredi tutarı girişi -->
+                    <Label Text="Kredi Tutarı (TL):" TextColor="Black" FontAttributes="Bold"/>
+                    <Entry x:Name="entryTutar"
+                           Keyboard="Numeric"
+                           Placeholder="Örn: 100000"
+                           TextColor="Black"
+                           BackgroundColor="GhostWhite"
+                           HeightRequest="50"/>
+
+                    <!-- Faiz oranı girişi -->
+                    <Label Text="Faiz Oranı (Örn: 1,58):" TextColor="Black" FontAttributes="Bold"/>
+                    <Entry x:Name="entryFaiz"
+                           Keyboard="Numeric"
+                           Placeholder="Oran Giriniz"
+                           TextColor="Black"
+                           BackgroundColor="GhostWhite"
+                           HeightRequest="50"/>
+
+                    <!-- Vade bilgisi -->
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0" Text="Vade (Ay):" TextColor="Black" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" x:Name="lblVade" Text="12 Ay" TextColor="DodgerBlue" FontAttributes="Bold"/>
+                    </Grid>
+
+                    <!-- Vade slider -->
+                    <Slider x:Name="sliderVade"
+                            Minimum="1"
+                            Maximum="120"
+                            Value="12"
+                            ValueChanged="OnVadeChanged"
+                            ThumbColor="DodgerBlue"
+                            MinimumTrackColor="DodgerBlue"/>
+
+                    <!-- Hesapla butonu -->
+                    <Button Text="HESAPLA"
+                            BackgroundColor="DodgerBlue"
+                            TextColor="White"
+                            CornerRadius="8"
+                            HeightRequest="50"
+                            FontAttributes="Bold"
+                            Clicked="OnHesaplaClicked"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sonuçların gösterildiği kutu -->
+            <Border Stroke="DodgerBlue"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    BackgroundColor="AliceBlue"
+                    Padding="15">
+
+                <!-- Kutu gölgesi -->
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.1"/>
+                </Border.Shadow>
+
+                <!-- Sonuç metinleri -->
+                <VerticalStackLayout Spacing="10">
+
+                    <!-- Başlık -->
+                    <Label Text="SONUÇLAR" HorizontalOptions="Center" TextColor="RoyalBlue" FontAttributes="Bold"/>
+
+                    <!-- Ayırıcı çizgi -->
+                    <BoxView HeightRequest="1" Color="SkyBlue"/>
+
+                    <!-- Sonuç alanları -->
+                    <Label x:Name="lblAylikTaksit" Text="Aylık Taksit: 0.00 TL" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+                    <Label x:Name="lblToplamOdeme" Text="Toplam Ödeme: 0.00 TL" TextColor="DarkSlateGray"/>
+                    <Label x:Name="lblToplamFaiz" Text="Toplam Faiz: 0.00 TL" TextColor="DarkSlateGray"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

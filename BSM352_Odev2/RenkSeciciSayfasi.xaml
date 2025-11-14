@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352_Odev2.RenkSeciciSayfasi"
+             Title="Renk Seçici">
+
+    <!-- Ana grid yerleşimi -->
+    <Grid x:Name="mainGrid" Padding="20">
+
+        <!-- Renk seçici kutusu -->
+        <Border BackgroundColor="White" 
+                StrokeShape="RoundRectangle 20" 
+                VerticalOptions="Center" 
+                Padding="20" 
+                Stroke="Black"
+                StrokeThickness="1">
+
+            <!-- Border gölge efekti -->
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,0" Radius="5" Opacity="0.2"/>
+            </Border.Shadow>
+
+            <!-- Slider ve butonların dikey yerleşimi -->
+            <VerticalStackLayout Spacing="15">
+
+                <!-- Başlık -->
+                <Label Text="Renk Seçici" FontSize="22" HorizontalOptions="Center" FontAttributes="Bold" TextColor="Black"/>
+
+                <!-- Kırmızı ton -->
+                <Label Text="Kırmızı Ton:" TextColor="Red"/>
+                <Grid ColumnDefinitions="*, Auto">
+                    <Slider Grid.Column="0" x:Name="sliderRed" Maximum="255" Minimum="0" ValueChanged="OnColorChanged" MinimumTrackColor="Red" ThumbColor="Red"/>
+                    <Label Grid.Column="1" x:Name="lblRed" Text="0" WidthRequest="40" HorizontalTextAlignment="End" TextColor="Black"/>
+                </Grid>
+
+                <!-- Yeşil ton -->
+                <Label Text="Yeşil Ton:" TextColor="Green"/>
+                <Grid ColumnDefinitions="*, Auto">
+                    <Slider Grid.Column="0" x:Name="sliderGreen" Maximum="255" Minimum="0" ValueChanged="OnColorChanged" MinimumTrackColor="Green" ThumbColor="Green"/>
+                    <Label Grid.Column="1" x:Name="lblGreen" Text="0" WidthRequest="40" HorizontalTextAlignment="End" TextColor="Black"/>
+                </Grid>
+
+                <!-- Mavi ton -->
+                <Label Text="Mavi Ton:" TextColor="Blue"/>
+                <Grid ColumnDefinitions="*, Auto">
+                    <Slider Grid.Column="0" x:Name="sliderBlue" Maximum="255" Minimum="0" ValueChanged="OnColorChanged" MinimumTrackColor="Blue" ThumbColor="Blue"/>
+                    <Label Grid.Column="1" x:Name="lblBlue" Text="0" WidthRequest="40" HorizontalTextAlignment="End" TextColor="Black"/>
+                </Grid>
+
+                <!-- Hex kodu gösterim kutusu -->
+                <Border BackgroundColor="WhiteSmoke" Padding="10" StrokeShape="RoundRectangle 5" StrokeThickness="0">
+                    <Label x:Name="lblHex" Text="#000000" FontSize="20" HorizontalOptions="Center" FontAttributes="Bold" TextColor="Black"/>
+                </Border>
+
+                <!-- Kodu kopyalama butonu -->
+                <Button Text="Kodu Kopyala" Clicked="OnCopyClicked" BackgroundColor="DarkSlateGray" TextColor="White"/>
+
+                <!-- Rastgele renk oluşturma butonu -->
+                <Button Text="Rastgele Renk" Clicked="OnRandomClicked" BackgroundColor="SteelBlue" TextColor="White"/>
+
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>
